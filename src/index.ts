@@ -19,5 +19,29 @@ app.get('/', (c) => {
     `endpoints:\n- ${endpoints.join('\n- ')}`
   )
 })
+app.get('/random', async (c) => {
+  const endpoints = app.routes
+    .filter(
+      (r) =>
+        r.method === 'GET' &&
+        r.path !== '/' &&
+        r.path !== '/random' &&
+        !r.path.includes(':')
+    )
+    .map((r) => r.path)
+
+  if (endpoints.length === 0) {
+    return c.json({ error: 'no endpoints found' }, 404)
+  }
+
+  const randomPath = endpoints[Math.floor(Math.random() * endpoints.length)]
+
+  const targetUrl = new URL(randomPath, c.req.url)
+  const response = await app.request(targetUrl, {}, c.env)
+
+  const res = new Response(response.body, response)
+  res.headers.set('X-Random-Endpoint', randomPath)
+  return res
+})
 
 export default app
