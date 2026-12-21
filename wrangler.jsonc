@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spaghettiendpoints",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  }
+  // Add "vars", "kv_namespaces", or "assets" here later if needed
+}
