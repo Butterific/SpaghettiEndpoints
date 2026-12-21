@@ -6,6 +6,9 @@
   "workers_dev": true,
   "observability": {
     "enabled": true
+  },
+  "build": {
+    "command": "node scripts/gen-routes.mjs",
+    "watch_dir": "src/routes"
   }
-  // Add "vars", "kv_namespaces", or "assets" here later if needed
 }
