@@ -8,5 +8,11 @@ dev.get('/excuse', (c) => {
 dev.get('/excuse/json', (c) => {
   return c.json({ excuse: 'my dog ate my homework' })
 })
+dev.get('/motivation', (c) => {
+    return c.text('idk why u here')
+})
+dev.get('/motivation/json', (c) => {
+  return c.json({ motivation: 'idk why u here' })
+})
 
 export default dev
